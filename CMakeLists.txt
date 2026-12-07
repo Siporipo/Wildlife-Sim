@@ -13,6 +13,7 @@ find_package(SDL3 REQUIRED)
 add_executable( run
 	source/main.cpp
 	source/GameClass.cpp
+	source/GameMath.cpp
 )
 
 target_include_directories(run PRIVATE

@@ -38,7 +38,18 @@ void Game::PresentWindow() {
 	SDL_SetRenderDrawColor(renderer, 100, 80, 200, 0);
 	SDL_RenderClear(renderer);
 
-	// draw calls go here
+	/* temporary */
+	SDL_Vertex vertices[3]{
+		{ .position = {0, 0}, .color = { 0, 0, 0, 0 }, .tex_coord = { 0, 0 } },
+		{ .position = {50, 0}, .color = { 0, 0, 0, 0 }, .tex_coord = { 0, 0 } },
+		{ .position = {0, 100}, .color = { 0, 0, 0, 0 }, .tex_coord = { 0, 0 } }
+	};
+	SDL_RenderGeometry(renderer, nullptr, vertices, 3, nullptr, 0);
+
+	SDL_SetRenderDrawColor(renderer, 255, 255, 255, 0);
+	SDL_FRect rect{ 36-2, 30-2, 4, 4 };
+	SDL_RenderRect(renderer, &rect);
+	/*==========*/
 
 	SDL_RenderPresent(renderer);
 }
